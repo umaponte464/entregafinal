@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="es">
+    <head>
+       <meta charset="UTF-8">
+       <title>Savé by Augusta Jaled</title>
+       <link href="css/estilos.css" rel="stylesheet" />
+       <meta name="viewport" content="width=device-width,initial-scale=1,shrink-to-fit=no" />
+       <script src="js/menu.js" defer></script>
+        <script>
+        addEventListener('load', inicio, false);
+        function inicio() {
+            document.getElementById('temperatura').addEventListener('change', cambioTemperatura, false);
+        }
+        function cambioTemperatura() {
+            document.getElementById('temp').innerHTML = document.getElementById('temperatura').value;
+        }
+    </script>
+    <script>
+      document.addEventListener("DOMContentLoaded", () => {
+      const form = document.querySelector("form");
+      const overlay = document.createElement("div");
+      overlay.id = "overlay-confirmacion";
+      overlay.innerHTML = `
+      <div class="mensaje-popup">
+      <p>💌 ¡Tu solicitud fue enviada con éxito! <br> En breve recibiras tu presupuesto personalizado en tu mail. <br> Gracias por confiar en Savé💫</p>
+      </div>
+      `;
+      document.body.appendChild(overlay);
+
+      form.addEventListener("submit", function (e) {
+      e.preventDefault();
+      overlay.classList.add("mostrar");
+      setTimeout(() => {
+      overlay.classList.remove("mostrar");
+      form.reset(); 
+    }, 4000); 
+    });
+    });
+    </script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    </head>
+    
+    <body>
+        <header>
+            <div id="Logo">
+                <img src="imagenes/save_logo.png" alt="Logo de Savé by Augusta Jaled">
+            </div>
+
+            <nav>
+                <button
+                    class="menu-btn"
+                    type="button"
+                    title="menu">
+                    <div class="btn-linea"></div>
+                    <div class="btn-linea"></div>
+                    <div class="btn-linea"></div>
+                </button>
+            
+            <ul class="menu">
+                <ul>
+                    <li class="nav-item">
+                        <a href="index.html">Inicio</a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="sobre_save.html">Sobre Savé</a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="inspiracion.html">Inspiración</a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="productos.html">Productos</a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="presupuesto.html">Presupuesto</a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="calcular_cantidades.html">Calcular cantidades</a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="condiciones.html">Términos y condiciones</a>
+                    </li>
+                </ul>
+            </nav>
+
+        </div>
+        
+        </header>
+        <main>
+            <section class="calcular-cantidades">
+  <h2>Solicita tu presupuesto</h2>
+  <p>En esta sección podés contarnos sobre tu evento y los productos que te gustaría incluir.
+Con esa información, prepararemos un presupuesto a medida para ayudarte a planificar cada detalle con tranquilidad.</p>
+  <form>
+    <div class="campo-doble">
+      <div class="campo">
+        <label for="nombre">Nombre y Apellido</label>
+        <input type="text" id="nombre" required>
+      </div>
+
+       <div class="campo">
+        <label for="hora">Número de telefono</label>
+         <input type=tel required placeholder="N° de Telefono" name="telefono" />
+        </div>
+    </div>
+
+    <div class="campo">
+        <label for="hora">Mail de contacto</label>
+         <input type=email required name="emailUsuario" />
+        </div>
+    </div>
+
+      <div class="campo">
+        <label for="tipo">Tipo de evento</label>
+        <select id="tipo">
+          <option value="">Seleccionar...</option>
+          <option>Boda</option>
+          <option>Cumpleaños</option>
+          <option>Baby Shower</option>
+          <option>Evento Corporativo</option>
+          <option>Otro</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="campo">
+        <label for="nombre">Cantidad de personas</label>
+        <input type=number required name="suNumero" />
+      </div>
+
+
+    <div class="campo-doble">
+      <div class="campo">
+        <label for="fecha">Fecha del evento</label>
+        <input type="date" id="fecha" name="fecha">
+      </div>
+
+      <div class="campo">
+        <label for="hora">Horario del evento</label>
+        <input type="time" id="hora" name="hora">
+      </div>
+    </div>
+
+    <div class="campo-doble">
+      <div class="campo">
+        <label for="preferencias">Información extra</label>
+        <textarea id="preferencias" name="preferencias"></textarea>
+      </div>
+
+     
+
+    <div class="campo">
+      <label for="archivo">Si tenés imágenes o videos de inspiración, podés subirlos acá</label>
+      <input type="file" id="archivo" name="archivo">
+    </div>
+
+    <button type="submit" class="botonEnviar">Solicitar mi presupuesto</button>
+  </form>
+</section>
+
+        </main>
+       <footer class="footer">
+        <div class="footer-contenedor">
+
+            <div class="footer-logo">
+                <img src="imagenes/save_logo.png" alt="Logo Savé by Augusta Jaled">
+            </div>
+
+            <div class="footer-redes">
+                <a href="https://www.instagram.com/savecateringboutique/" target="_blank" aria-label="Instagram">
+                <i class="fa-brands fa-instagram"></i>
+                </a>
+                <a href="https://l.instagram.com/?u=https%3A%2F%2Fwalink.co%2Fecd7ab%3Ffbclid%3DPAZXh0bgNhZW0CMTEAc3J0YwZhcHBfaWQMMjU2MjgxMDQwNTU4AAGnnf_skJHikKEozFRBOCAcUT4bpSn2TJS6ejwBfjymbivr-hDIFBytycWNcyk_aem_G8sREot-3TINs9iy3JyMnQ&e=AT24jeWU49D2VDJAjDgn51AN9Fwl2zSSaRprjvND1cIYLzEUzYQkB3pO7IljalWW9bMO03bPQgs5dYtVmSTs-DaHyK5CGeWBsrND8onU_g" target="_blank" aria-label="WhatsApp">
+                <i class="fa-brands fa-whatsapp"></i>
+                </a>
+                <a href="https://www.facebook.com/" target="_blank" aria-label="Facebook">
+                <i class="fa-brands fa-facebook-f"></i>
+                </a>
+            </div>
+
+            <div class="footer-mail">
+                <i class="fa-solid fa-envelope"></i>
+                <a href="https://mail.google.com/mail/u/0/#inbox?compose=jrjtXGjnSRXfSPVMGRdkWJHwccBzmWGGBQBZmjPwbQcGkVLSxZXcvhnLBdgNZLgGZjTKTjGW">savebyaugustajaled@gmail.com</a>
+            </div>
+
+        </div>
+        </footer>
+    </body> 
+</html>

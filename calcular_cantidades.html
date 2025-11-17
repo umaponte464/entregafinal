@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="es">
+    <head>
+       <meta charset="UTF-8">
+       <title>Savé by Augusta Jaled</title>
+       <link href="css/estilos.css" rel="stylesheet" />
+       <meta name="viewport" content="width=device-width,initial-scale=1,shrink-to-fit=no" />
+       
+       <script src="js/menu.js" defer></script>
+        <script>
+        addEventListener('load', inicio, false);
+
+        function inicio() {
+            document.getElementById('temperatura').addEventListener('change', cambioTemperatura, false);
+        }
+
+        function cambioTemperatura() {
+            document.getElementById('temp').innerHTML = document.getElementById('temperatura').value;
+        }
+
+    </script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    
+    </head>
+    
+    <body>
+        <header>
+            <div id="Logo">
+                <img src="imagenes/save_logo.png" alt="Logo de Savé by Augusta Jaled">
+            </div>
+
+            <nav>
+                <button
+                    class="menu-btn"
+                    type="button"
+                    title="menu">
+                    <div class="btn-linea"></div>
+                    <div class="btn-linea"></div>
+                    <div class="btn-linea"></div>
+                </button>
+            
+            <ul class="menu">
+                <ul>
+                    <li class="nav-item">
+                        <a href="index.html">Inicio</a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="sobre_save.html">Sobre Savé</a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="inspiracion.html">Inspiración</a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="productos.html">Productos</a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="presupuesto.html">Presupuesto</a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="calcular_cantidades.html">Calcular cantidades</a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="condiciones.html">Términos y condiciones</a>
+                    </li>
+                </ul>
+            </nav>
+
+        </div>
+        
+        </header>
+        <main>
+            <main class="calc-contenedor">
+
+    <h1>Calcular cantidades</h1>
+    <p class="calc-descripcion">
+        Completá esta guía rápida para estimar las cantidades ideales para tu evento. 
+        Estos datos NO generan un presupuesto, solo sirven para orientarte.
+    </p>
+
+    <!-- Personas totales -->
+    <div class="calc-item">
+        <label for="total">Personas totales: <span id="totalValor">50</span></label>
+        <input type="range" id="total" min="1" max="500" value="50" oninput="totalValor.textContent = this.value">
+    </div>
+
+    <!-- Cantidad de niños -->
+    <div class="calc-item">
+        <label for="ninos">Niños</label>
+        <div class="stepper">
+            <button type="button" onclick="cambiarValor('ninos', -1)">-</button>
+            <input type="number" id="ninos" min="0" value="0">
+            <button type="button" onclick="cambiarValor('ninos', 1)">+</button>
+        </div>
+    </div>
+
+    <!-- Celíacos -->
+    <div class="calc-item">
+        <label for="celiacos">Celíacos</label>
+        <div class="stepper">
+            <button type="button" onclick="cambiarValor('celiacos', -1)">-</button>
+            <input type="number" id="celiacos" min="0" value="0">
+            <button type="button" onclick="cambiarValor('celiacos', 1)">+</button>
+        </div>
+    </div>
+
+    <!-- Veganos -->
+    <div class="calc-item">
+        <label for="veganos">Veganos</label>
+        <div class="stepper">
+            <button type="button" onclick="cambiarValor('veganos', -1)">-</button>
+            <input type="number" id="veganos" min="0" value="0">
+            <button type="button" onclick="cambiarValor('veganos', 1)">+</button>
+        </div>
+    </div>
+
+    <!-- Vegetarianos -->
+    <div class="calc-item">
+        <label for="vegetarianos">Vegetarianos</label>
+        <div class="stepper">
+            <button type="button" onclick="cambiarValor('vegetarianos', -1)">-</button>
+            <input type="number" id="vegetarianos" min="0" value="0">
+            <button type="button" onclick="cambiarValor('vegetarianos', 1)">+</button>
+        </div>
+    </div>
+
+    <!-- Otras restricciones -->
+    <div class="calc-item">
+        <label for="otros">Otras restricciones alimentarias</label>
+        <textarea id="otros" placeholder="Sin lactosa, hipertensión, sin azúcar, etc."></textarea>
+    </div>
+
+    <!-- Fecha -->
+    <div class="calc-item">
+        <label for="fecha">Fecha del evento</label>
+        <input type="date" id="fecha">
+    </div>
+
+    <!-- Rango horario -->
+    <div class="calc-item">
+        <label>Horario del evento</label>
+        <div class="calc-horarios">
+            <input type="time" id="inicio"> a 
+            <input type="time" id="fin">
+        </div>
+    </div>
+
+    <!-- Interior / Exterior -->
+    <div class="calc-item">
+        <label>Tipo de espacio</label>
+        <div class="calc-radios">
+            <label><input type="radio" name="lugar" value="interior"> Interior</label>
+            <label><input type="radio" name="lugar" value="exterior"> Exterior</label>
+        </div>
+    </div>
+
+    <!-- Botón -->
+    <button class="calc-boton">Calcular cantidades</button>
+    <!-- Resultado del cálculo -->
+<div id="calcResultado" class="calc-resultado" style="display:none; margin-top:20px; padding:15px; background:#fff; border-radius:12px; border:1px solid #ccc;">
+    <h3>Resultados estimados</h3>
+    <p id="resumenCantidades"></p>
+</div>
+
+
+</main>
+
+<script>
+function cambiarValor(id, cambio) {
+    const campo = document.getElementById(id);
+    let valor = parseInt(campo.value) + cambio;
+    if (valor < 0) valor = 0;
+    campo.value = valor;
+    
+}
+</script>
+<script>
+document.querySelector(".calc-boton").addEventListener("click", function () {
+    const total = parseInt(document.getElementById("total").value);
+    const ninos = parseInt(document.getElementById("ninos").value);
+    const veganos = parseInt(document.getElementById("veganos").value);
+    const vegetarianos = parseInt(document.getElementById("vegetarianos").value);
+    const celiacos = parseInt(document.getElementById("celiacos").value);
+
+    // Cálculo simple (podemos mejorar después si querés)
+    const comidaPorAdulto = 450; // gramos
+    const comidaPorNino = 250; 
+    const bebidaPorPersona = 600; // ml
+
+    const totalComida =
+        (total - ninos) * comidaPorAdulto +
+        ninos * comidaPorNino;
+
+    const totalBebida = total * bebidaPorPersona;
+
+    const resultadoTexto = `
+        🍽️ <strong>Comida total estimada:</strong> ${(totalComida / 1000).toFixed(1)} kg<br>
+        🧃 <strong>Bebidas totales:</strong> ${(totalBebida / 1000).toFixed(1)} litros<br><br>
+
+        <strong>Distribuciones especiales:</strong><br>
+        • Celíacos: ${celiacos} personas<br>
+        • Veganos: ${veganos} personas<br>
+        • Vegetarianos: ${vegetarianos} personas<br>
+        • Niños: ${ninos} personas
+    `;
+
+    document.getElementById("resumenCantidades").innerHTML = resultadoTexto;
+    document.getElementById("calcResultado").style.display = "block";
+});
+</script>
+
+
+        </main>
+        <footer class="footer">
+        <div class="footer-contenedor">
+
+            <div class="footer-logo">
+                <img src="imagenes/save_logo.png" alt="Logo Savé by Augusta Jaled">
+            </div>
+
+            <div class="footer-redes">
+                <a href="https://www.instagram.com/savecateringboutique/" target="_blank" aria-label="Instagram">
+                <i class="fa-brands fa-instagram"></i>
+                </a>
+                <a href="https://l.instagram.com/?u=https%3A%2F%2Fwalink.co%2Fecd7ab%3Ffbclid%3DPAZXh0bgNhZW0CMTEAc3J0YwZhcHBfaWQMMjU2MjgxMDQwNTU4AAGnnf_skJHikKEozFRBOCAcUT4bpSn2TJS6ejwBfjymbivr-hDIFBytycWNcyk_aem_G8sREot-3TINs9iy3JyMnQ&e=AT24jeWU49D2VDJAjDgn51AN9Fwl2zSSaRprjvND1cIYLzEUzYQkB3pO7IljalWW9bMO03bPQgs5dYtVmSTs-DaHyK5CGeWBsrND8onU_g" target="_blank" aria-label="WhatsApp">
+                <i class="fa-brands fa-whatsapp"></i>
+                </a>
+                <a href="https://www.facebook.com/" target="_blank" aria-label="Facebook">
+                <i class="fa-brands fa-facebook-f"></i>
+                </a>
+            </div>
+
+            <div class="footer-mail">
+                <i class="fa-solid fa-envelope"></i>
+                <a href="https://mail.google.com/mail/u/0/#inbox?compose=jrjtXGjnSRXfSPVMGRdkWJHwccBzmWGGBQBZmjPwbQcGkVLSxZXcvhnLBdgNZLgGZjTKTjGW">savebyaugustajaled@gmail.com</a>
+            </div>
+
+        </div>
+        </footer>
+    </body> 
+</html>
